@@ -8,3 +8,4 @@
 ```html
 		<link media="screen,projection" href="...materialize.min.css"/>
 ```
+**Media restrictions for css (in this example `materialize.min.css` will be used only for `screen` and `projection` media)**
