@@ -3,15 +3,21 @@
 1) сказать что это мета задача - обсуждение
 
 # There are two component models in Binding.scala
+Let's extract internal `div` in this example as a component:
+```html
+<div><div class="dialog"/></div>
+```
+Please, see full source code here:
+
 ## @dom functions (official)
 It is a regular function with `@dom` annotation:
 ```scala
 @dom
-def dialog(id: String) = <div id={id} class="dialog"/>
+def dialog = <div class="dialog"/>
 ```
 Which can be used in other `@dom` functions:
 ```scala
-<div>{dialog("message").bind}</div>
+<div>{dialog.bind}</div>
 ```
 
 ## User defined tags (unofficial)
@@ -29,7 +35,7 @@ implicit final class UserTags(x: TagsAndTags2.type) {
 ```
 Which can be used in `@dom` functions:
 ```scala
-<div><dialog id="message"/></div>
+<div><dialog/></div>
 ```
 
 In my opinion, user defined tags is powerful and elegant concept and it should get an official support :wink: 
@@ -37,9 +43,10 @@ In my opinion, user defined tags is powerful and elegant concept and it should g
 # Features of the component model
 2-...) реализация различных аспектов в той и той 
 
-атрибуты
+## Attributes
+Both component models support this. Please, see using of `id` attribute above.
 
-биндинг атрибутов
+## Bindable attributes
 
 простота создания @dom html
 
