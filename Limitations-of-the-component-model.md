@@ -58,7 +58,7 @@ containment rich
 # Conclusion
 Табличка с результатами, кто, что умеет, кто что не умеет
 
-# Полезные ссылки
+# List of references
 1. https://github.com/ThoughtWorksInc/Binding.scala/pull/110
 1. https://github.com/ThoughtWorksInc/Binding.scala/issues/43#issuecomment-281709586
 1. https://scalafiddle.io/sf/gII6UlB/0
