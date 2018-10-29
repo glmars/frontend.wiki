@@ -10,7 +10,7 @@ Let's extract internal `div` in this example as a component:
 Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/f17decf8da6ea84da2a08bcebf8652a07ee508c7)
 
 ## @dom functions (official)
-It is a regular function with `@dom` annotation:
+Official way is using a regular function with `@dom` annotation:
 ```scala
 @dom
 def dialog = <div class="dialog"/>
