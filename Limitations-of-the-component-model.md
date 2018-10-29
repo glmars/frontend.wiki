@@ -43,8 +43,26 @@ In my opinion, user defined tags is powerful and elegant concept and it should g
 # Features of the component model
 2-...) реализация различных аспектов в той и той 
 
-## Attributes
-Both component models support this. Please, see using of `id` attribute above.
+## Using attributes of an underline html element
+It easily possible using attributes of an underline html element.
+
+1) We should slightly change the implementation of our **@dom component**
+    ```scala
+    @dom
+    def dialog(id: String) = <div id={id} class="dialog"/>
+    ```
+    and using:
+    ```scala
+    <div>{dialog("message").bind}</div>
+    ```
+
+2) Nothing changed in the implementation of **user defined tag**.  
+Use it like this:
+    ```scala
+    <div><dialog id="message"/></div>
+    ```
+
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/34a2fb1c466c3f49231a19f2e89fb623e89daa70)
 
 ## Bindable attributes
 
