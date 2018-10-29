@@ -60,8 +60,8 @@ containment rich
 
 # List of references
 1. https://github.com/ThoughtWorksInc/Binding.scala/pull/110
-1. https://github.com/ThoughtWorksInc/Binding.scala/issues/43#issuecomment-281709586
+1. https://github.com/ThoughtWorksInc/Binding.scala/issues/43
 1. https://scalafiddle.io/sf/gII6UlB/0
 1. https://github.com/ThoughtWorksInc/Binding.scala/issues/42
-1. https://github.com/ThoughtWorksInc/Binding.scala/issues/4#issuecomment-273739769
+1. https://github.com/ThoughtWorksInc/Binding.scala/issues/4
 1. https://reactjs.org/docs/composition-vs-inheritance.html#containment
