@@ -15,7 +15,7 @@ Which can be used in other `@dom` functions:
 ```
 
 ## User defined tags (unofficial)
-This is undocumented, but it is possible to write composeable user defined tags. The same component as above is:
+This is undocumented, but it is possible to write composable user defined tags. The same component as above is:
 ```scala
 implicit final class UserTags(x: TagsAndTags2.type) {
   object dialog {
