@@ -41,8 +41,6 @@ Which can be used in `@dom` functions:
 In my opinion, user defined tags is powerful and elegant concept and it should get an official support :wink: 
 
 # Features of the component model
-2-...) реализация различных аспектов в той и той 
-
 ## Using attributes of an underline html element
 It easily possible using attributes of an underline html element.
 
@@ -64,7 +62,29 @@ Use it like this:
 
 Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/34a2fb1c466c3f49231a19f2e89fb623e89daa70)
 
-## Bindable attributes
+## Creating a component attribute
+In this chapter we'll create a `caption` attribute for our dialog.
+And second goal is check possibility of using bindable attributes.
+
+1) It's only an additional parameter of **@dom component** function:
+    ```scala
+    @dom
+    def dialog(id: String, caption: Binding[String]) = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
+    ```
+    and using:
+    ```scala
+    val caption = Var("Caption")
+    <div>{dialog("message", caption).bind}</div>
+    ```
+
+2) Implementing the same for **user defined tag** is hard. But using is easy and simple.
+    ```scala
+    <div><dialog id="message" caption={caption.bind}/></div>
+    ```
+
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/d42b4d9ad1805bb8abe9bb05ebe20ffeaa4f2ca0)
+
+2-...) реализация различных аспектов в той и той 
 
 простота создания @dom html
 
