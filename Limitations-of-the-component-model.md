@@ -1,13 +1,40 @@
 # Introduction
-0) сказать что это мета задача - обсуждение
+0) сказать, что мы начали использовать эту библиотеку при разработке нескольких реальных проектов и она замечательная если ты пишешь интерфейс, как верстальщик, но если начать разбивать код на элементы, проявляются ограничения компонентной модели, в особенности при работе с детьми
+1) сказать что это мета задача - обсуждение
 
-# Two component models
+# There are two component models in Binding.scala
 ## @dom functions (official)
-1) представить две компонентные модели (это и ниже с примерами) 
+It is a regular function with `@dom` annotation:
+```scala
+@dom
+def dialog(id: String) = <div id={id} class="dialog"/>
+```
+Which can be used in other `@dom` functions:
+```scala
+<div>{dialog("message").bind}</div>
+```
 
 ## User defined tags (unofficial)
+This is undocumented, but it is possible to write composeable user defined tags. The same component as above is:
+```scala
+implicit final class UserTags(x: TagsAndTags2.type) {
+  object dialog {
+    def render: Div = {
+        val div = x.div.render
+        div.className = "dialog"
+        div
+    }
+  }
+}
+```
+Which can be used in `@dom` functions:
+```scala
+<div><dialog id="message"/></div>
+```
 
+In my opinion, user defined tags is powerful and elegant concept and it should get an official support :wink: 
 
+# Features of the component model
 2-...) реализация различных аспектов в той и той 
 
 атрибуты
