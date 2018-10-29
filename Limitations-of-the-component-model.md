@@ -1,6 +1,12 @@
+# Introduction
 0) сказать что это мета задача - обсуждение
 
+# Two component models
+## @dom functions (official)
 1) представить две компонентные модели (это и ниже с примерами) 
+
+## User defined tags (unofficial)
+
 
 2-...) реализация различных аспектов в той и той 
 
