@@ -55,6 +55,9 @@ containment rich
 
 С кастом тегами можно одних детей, но сложности с составлением html без @dom
 
+# Conclusion
+Табличка с результатами, кто, что умеет, кто что не умеет
+
 # Полезные ссылки
 1. https://github.com/ThoughtWorksInc/Binding.scala/pull/110
 1. https://github.com/ThoughtWorksInc/Binding.scala/issues/43#issuecomment-281709586
