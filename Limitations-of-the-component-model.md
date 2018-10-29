@@ -82,15 +82,26 @@ And second goal is check possibility of using bindable attributes.
     <div><dialog id="message" caption={caption.bind}/></div>
     ```
 
-Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/d42b4d9ad1805bb8abe9bb05ebe20ffeaa4f2ca0)
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/1317c2c2ac648ba4b8f2de82266ec40397010539)
 
-2-...) реализация различных аспектов в той и той 
+## Painless HTML creation
 
-простота создания @dom html
+1) As you can see in previous examples, HTML creation is easy in **@dom component** (because of `@dom` magic):
+    ```scala
+    @dom
+    def dialog(id: String, caption: Binding[String]) = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
+    ```
+
+2) Unfortunately, it isn't possible to use `@dom` for implementing **user defined tag**. It would be great if we could write something like this:
+    ```scala
+    ```
 
 containment simple
 
 containment rich
+
+2-...) реализация различных аспектов в той и той 
+
 
 Поддержка всех типов и их комбинаций в детях
 
