@@ -84,6 +84,17 @@ And second goal is check possibility of using bindable attributes.
 
 Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/1317c2c2ac648ba4b8f2de82266ec40397010539)
 
+## Containment
+> Some components don’t know their children ahead of time. This is especially common for components like Sidebar or Dialog that represent generic “boxes”.
+[source](https://reactjs.org/docs/composition-vs-inheritance.html#containment)
+
+:exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
+
+## Multiple “holes” in a component
+> While this is less common, sometimes you might need multiple “holes” in a component [the same source](https://reactjs.org/docs/composition-vs-inheritance.html#containment)
+
+:exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
+
 ## Painless HTML creation
 
 1) As you can see in previous examples, HTML creation is easy in **@dom component** (because of `@dom` magic):
@@ -94,14 +105,22 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 
 2) Unfortunately, it isn't possible to use `@dom` for implementing **user defined tag**. It would be great if we could write something like this:
     ```scala
+    object Dialog {
+      @dom
+      def apply(id: String, caption: Binding[String]) = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
+    }
     ```
+    and using this something like:
+    ```scala
+    <div><Dialog id="message" caption={caption.bind}/></div>
+    ```
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/8b98d80a0d36075af4ac2c1608b42c2a9f9c131a)
 
-containment simple
+## etc.
 
-containment rich
+:exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
 
 2-...) реализация различных аспектов в той и той 
-
 
 Поддержка всех типов и их комбинаций в детях
 
