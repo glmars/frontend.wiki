@@ -86,12 +86,13 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 
 ## Containment
 > Some components don’t know their children ahead of time. This is especially common for components like Sidebar or Dialog that represent generic “boxes”.
-[source](https://reactjs.org/docs/composition-vs-inheritance.html#containment)
+([source](https://reactjs.org/docs/composition-vs-inheritance.html#containment))
 
 :exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
 
 ## Multiple “holes” in a component
-> While this is less common, sometimes you might need multiple “holes” in a component [the same source](https://reactjs.org/docs/composition-vs-inheritance.html#containment)
+> While this is less common, sometimes you might need multiple “holes” in a component
+([the same source](https://reactjs.org/docs/composition-vs-inheritance.html#containment))
 
 :exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
 
