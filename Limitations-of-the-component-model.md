@@ -7,13 +7,13 @@ Let's extract internal `div` in this example as a component:
 ```html
 <div><div class="dialog"/></div>
 ```
-Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/f17decf8da6ea84da2a08bcebf8652a07ee508c7)
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/36bd68aa41803ccd8695158a0f0d02994d915ec0)
 
 ## @dom functions (official)
 Official way is using a regular function with `@dom` annotation:
 ```scala
 @dom
-def dialog = <div class="dialog"/>
+def dialog: Binding[Div] = <div class="dialog"/>
 ```
 Which can be used in other `@dom` functions:
 ```scala
@@ -47,7 +47,7 @@ It easily possible using attributes of an underline html element.
 1) We should slightly change the implementation of our **@dom component**
     ```scala
     @dom
-    def dialog(id: String) = <div id={id} class="dialog"/>
+    def dialog(id: String): Binding[Div] = <div id={id} class="dialog"/>
     ```
     and using:
     ```scala
@@ -60,7 +60,7 @@ Use it like this:
     <div><dialog id="message"/></div>
     ```
 
-Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/34a2fb1c466c3f49231a19f2e89fb623e89daa70)
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/954a379d900ed9247756f19431e6ab39ec165e36)
 
 ## Creating a component attribute
 In this chapter we'll create a `caption` attribute for our dialog.
@@ -69,7 +69,7 @@ And second goal is check possibility of using bindable attributes.
 1) It's only an additional parameter of **@dom component** function:
     ```scala
     @dom
-    def dialog(id: String, caption: Binding[String]) = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
+    def dialog(id: String, caption: Binding[String]): Binding[Div] = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
     ```
     and using:
     ```scala
@@ -82,7 +82,7 @@ And second goal is check possibility of using bindable attributes.
     <div><dialog id="message" caption={caption.bind}/></div>
     ```
 
-Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/1317c2c2ac648ba4b8f2de82266ec40397010539)
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/3b84538624aa686c8103adfd77591c5669cac8e5)
 
 ## Containment
 > Some components don’t know their children ahead of time. This is especially common for components like Sidebar or Dialog that represent generic “boxes”.
@@ -101,21 +101,25 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 1) As you can see in previous examples, HTML creation is easy in **@dom component** (because of `@dom` magic):
     ```scala
     @dom
-    def dialog(id: String, caption: Binding[String]) = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
+    def dialog(id: String, caption: Binding[String]): Binding[Div] = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
     ```
 
 2) Unfortunately, it isn't possible to use `@dom` for implementing **user defined tag**. It would be great if we could write something like this:
     ```scala
     object Dialog {
       @dom
-      def apply(id: String, caption: Binding[String]) = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
+      def apply(id: String, caption: Binding[String]): Binding[Div] = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
+    }
+
+    implicit final class UserTags(x: TagsAndTags2.type) {
+      val dialog = Dialog
     }
     ```
-    and using this something like:
+    when using stays the same as before:
     ```scala
-    <div><Dialog id="message" caption={caption.bind}/></div>
+    <div><dialog id="message" caption={caption.bind}/></div>
     ```
-Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/8b98d80a0d36075af4ac2c1608b42c2a9f9c131a)
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/29f23228ab51dc2f229a52fb14562a15fc7bf5f9)
 
 ## etc.
 
