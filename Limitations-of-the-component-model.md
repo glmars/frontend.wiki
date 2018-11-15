@@ -138,6 +138,8 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 # Conclusion
 Табличка с результатами, кто, что умеет, кто что не умеет
 
+Идеи по созданию тасков и их реализации
+
 # List of references
 1. https://github.com/ThoughtWorksInc/Binding.scala/pull/110
 1. https://github.com/ThoughtWorksInc/Binding.scala/issues/43
