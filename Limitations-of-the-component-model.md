@@ -88,6 +88,12 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 > Some components don’t know their children ahead of time. This is especially common for components like Sidebar or Dialog that represent generic “boxes”.
 ([source](https://reactjs.org/docs/composition-vs-inheritance.html#containment))
 
+Children can be empty, can consist from a single or several nodes, can contain option node, text node etc. and their combinations. 
+
+1) A common type for all of this is `BindingSeq[Node]`, you can easily add such parameter to **@dom component** function, but using of this is not so simple:
+
+2) Nothing changed in the implementation of **user defined tag**. And any kind of children can be used like this:
+
 :exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
 
 ## Multiple “holes” in a component
