@@ -90,11 +90,25 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 
 Children can be empty, can consist from a single or several nodes, can contain option node, text node etc. and their combinations. 
 
-1) A common type for all of this is `BindingSeq[Node]`, you can easily add such parameter to **@dom component** function, but using of this is not so simple:
+1) A common type for all of this is `BindingSeq[Node]`, you can easily add such parameter to **@dom component** function:
+    ```scala
+    @dom
+    def dialog(children: BindingSeq[Node]): Binding[Div] = <div class="dialog">{children}</div>
+    ```
+    but using of this is not so simple:
+    ```scala
+    val warning = Some(<div>warning</div>)
+    <div>{dialog(Constants(<div>Some text</div> +: warning.bind.toSeq:_*)).bind}</div>
+    ```
+    converting types to `BindingSeq[Node]` makes code less readable and _kills a partial update_:exclamation:
 
-2) Nothing changed in the implementation of **user defined tag**. And any kind of children can be used like this:
+2) Nothing changed in the implementation of **user defined tag**. And any kind of children can be used like a charm :) :
+    ```scala
+    val warning = Some(<div>warning</div>)
+    <div><dialog><div>Some text</div>{warning.bind}</dialog></div>
+    ```
 
-:exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
+Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/53b68eecc98196a12230b96d0b53c6bb52a2ddc8)
 
 ## Multiple “holes” in a component
 > While this is less common, sometimes you might need multiple “holes” in a component
@@ -126,6 +140,9 @@ Children can be empty, can consist from a single or several nodes, can contain o
     <div><dialog id="message" caption={caption.bind}/></div>
     ```
 Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/29f23228ab51dc2f229a52fb14562a15fc7bf5f9)
+
+
+Вообще-то это можно... но не очень удобно (см. https://github.com/ThoughtWorksInc/Binding.scala/issues/4#issuecomment-273739769)
 
 ## etc.
 
