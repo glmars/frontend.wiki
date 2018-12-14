@@ -1,6 +1,7 @@
 # Introduction
-0) сказать, что мы начали использовать эту библиотеку при разработке нескольких реальных проектов и она замечательная если ты пишешь интерфейс, как верстальщик, но если начать разбивать код на элементы, проявляются ограничения компонентной модели, в особенности при работе с детьми
-1) сказать что это мета задача - обсуждение
+In our company we have started using Binding.scala in several projects. The library is wonderful, especially when you write code like web designer does. But when we started decomposing our code, we faced the limitations of the component model, especially when processing child elements.
+
+This issue is a meta-task to discuss this limitations
 
 # There are two component models in Binding.scala
 Let's extract internal `div` in this example as a component:
@@ -140,20 +141,6 @@ In both component models you can add `BindingSeq[Node]` parameter and have hard 
 Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/29f23228ab51dc2f229a52fb14562a15fc7bf5f9)
 
 Ops, there is some [workaround](https://github.com/ThoughtWorksInc/Binding.scala/issues/4#issuecomment-273739769) 
-
-## etc.
-
-:exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
-
-2-...) реализация различных аспектов в той и той 
-
-Поддержка всех типов и их комбинаций в детях
-
-Компонент из нескольких нод (например, вложенных, или рядом) и дети вставляются не в последнюю
-
-Если есть две пачки детей вставляемых в разные места
-
-С кастом тегами можно одних детей, но сложности с составлением html без @dom
 
 # Conclusion
 Табличка с результатами, кто, что умеет, кто что не умеет
