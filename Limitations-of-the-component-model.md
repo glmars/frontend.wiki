@@ -41,7 +41,7 @@ Which can be used in `@dom` functions:
 
 # Features of the component model
 ## Using attributes of an underline html element
-It easily possible using attributes of an underline html element.
+It's easy to use attributes of an underline html element.
 
 1) We should slightly change the implementation of our **@dom component**
     ```scala
@@ -63,9 +63,9 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 
 ## Creating a component attribute
 In this chapter we'll create a `caption` attribute for our dialog.
-And second goal is check possibility of using bindable attributes.
+And second goal is check ability of using bindable attributes.
 
-1) It's only an additional parameter of **@dom component** function:
+1) It's just an additional parameter of **@dom component** function:
     ```scala
     @dom
     def dialog(id: String, caption: Binding[String]): Binding[Div] = <div id={id} class="dialog" data:dialog-caption={caption.bind}/>
@@ -76,7 +76,7 @@ And second goal is check possibility of using bindable attributes.
     <div>{dialog("message", caption).bind}</div>
     ```
 
-2) Implementing the same for **user defined tag** is hard. But using is easy and simple.
+2) It's quite hard to implement the same for **user defined tag**. But easy to use.
     ```scala
     <div><dialog id="message" caption={caption.bind}/></div>
     ```
@@ -87,14 +87,14 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 > Some components don’t know their children ahead of time. This is especially common for components like Sidebar or Dialog that represent generic “boxes”.
 ([source](https://reactjs.org/docs/composition-vs-inheritance.html#containment))
 
-Children can be empty, can consist from a single or several nodes, can contain option node, text node etc. and their combinations. 
+Children can be absent, can contain single node, list of nodes, option node, text node etc. and their combinations.
 
 1) A common type for all of this is `BindingSeq[Node]`, you can easily add such parameter to **@dom component** function:
     ```scala
     @dom
     def dialog(children: BindingSeq[Node]): Binding[Div] = <div class="dialog">{children}</div>
     ```
-    but using of this is not so simple:
+    but it's inconvenient to use:
     ```scala
     val warning = Some(<div>warning</div>)
     <div>{dialog(Constants(<div>Some text</div> +: warning.bind.toSeq:_*)).bind}</div>
@@ -159,7 +159,7 @@ Ops, there is some ugly [workaround](https://github.com/ThoughtWorksInc/Binding.
 ## Possible improvements
 
 1. Painless conversion of any types of children to `BindingSeq[Node]` (or to any other more appropriate type)
-1. In my opinion, user defined tags is powerful and elegant concept and it should get an official support :wink:
+1. I think, user defined tags is powerful and elegant concept and it should get an official support :wink:
 1. ...
 
 # List of references
