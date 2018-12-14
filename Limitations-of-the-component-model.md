@@ -112,7 +112,7 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 > While this is less common, sometimes you might need multiple “holes” in a component
 ([the same source](https://reactjs.org/docs/composition-vs-inheritance.html#containment))
 
-:exclamation::exclamation::exclamation: draft :exclamation::exclamation::exclamation:
+In both component models you can add `BindingSeq[Node]` parameter and have hard way on using it :disappointed:
 
 ## Painless HTML creation
 
@@ -139,8 +139,7 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
     ```
 Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/29f23228ab51dc2f229a52fb14562a15fc7bf5f9)
 
-
-Вообще-то это можно... но не очень удобно (см. https://github.com/ThoughtWorksInc/Binding.scala/issues/4#issuecomment-273739769)
+Ops, there is some [workaround](https://github.com/ThoughtWorksInc/Binding.scala/issues/4#issuecomment-273739769), 
 
 ## etc.
 
