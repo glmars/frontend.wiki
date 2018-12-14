@@ -100,7 +100,7 @@ Children can be empty, can consist from a single or several nodes, can contain o
     ```
     converting types to `BindingSeq[Node]` makes code less readable and _kills a partial update_:exclamation:
 
-2) Nothing changed in the implementation of **user defined tag**. And any kind of children can be used like a charm :) :
+2) Nothing changed in the implementation of **user defined tag**. And any kind of children can be used like a charm :smile::
     ```scala
     val warning = Some(<div>warning</div>)
     <div><dialog><div>Some text</div>{warning.bind}</dialog></div>
