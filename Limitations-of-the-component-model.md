@@ -38,8 +38,6 @@ Which can be used in `@dom` functions:
 <div><dialog/></div>
 ```
 
-In my opinion, user defined tags is powerful and elegant concept and it should get an official support :wink: 
-
 # Features of the component model
 ## Using attributes of an underline html element
 It easily possible using attributes of an underline html element.
@@ -162,6 +160,9 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 Табличка с результатами, кто, что умеет, кто что не умеет
 
 Идеи по созданию тасков и их реализации
+
+In my opinion, user defined tags is powerful and elegant concept and it should get an official support :wink: 
+
 
 # List of references
 1. https://github.com/ThoughtWorksInc/Binding.scala/pull/110
