@@ -143,12 +143,24 @@ Please, see full source code [here](https://github.com/glmars/Binding.scala/comm
 Ops, there is some [workaround](https://github.com/ThoughtWorksInc/Binding.scala/issues/4#issuecomment-273739769) 
 
 # Conclusion
-Табличка с результатами, кто, что умеет, кто что не умеет
 
-Идеи по созданию тасков и их реализации
+## Current state
 
-In my opinion, user defined tags is powerful and elegant concept and it should get an official support :wink: 
+|                        |        @dom        |         tag        |
+|------------------------|:------------------:|:------------------:|
+| html element attribute | :heavy_check_mark: | :heavy_check_mark: |
+| component attribute    | :heavy_check_mark: | :heavy_check_mark: |
+| bindable attribute     | :heavy_check_mark: | :heavy_check_mark: |
+| containment            |     :no_entry:     | :heavy_check_mark: |
+| multiple “holes”       |     :no_entry:     |     :no_entry:     |
+| painless HTML creation | :heavy_check_mark: |     :no_entry:     |
 
+
+## Possible improvements
+
+1. Painless conversion any types of children to `BindingSeq[Node]`
+1. In my opinion, user defined tags is powerful and elegant concept and it should get an official support :wink:
+1. ...
 
 # List of references
 1. https://github.com/ThoughtWorksInc/Binding.scala/pull/110
