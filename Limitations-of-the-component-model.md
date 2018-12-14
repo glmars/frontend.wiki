@@ -140,7 +140,7 @@ In both component models you can add `BindingSeq[Node]` parameter and have hard 
     ```
 Please, see full source code [here](https://github.com/glmars/Binding.scala/commit/29f23228ab51dc2f229a52fb14562a15fc7bf5f9)
 
-Ops, there is some [workaround](https://github.com/ThoughtWorksInc/Binding.scala/issues/4#issuecomment-273739769) 
+Ops, there is some ugly [workaround](https://github.com/ThoughtWorksInc/Binding.scala/issues/4#issuecomment-273739769) 
 
 # Conclusion
 
