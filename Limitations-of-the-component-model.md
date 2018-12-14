@@ -160,7 +160,7 @@ Ops, there is some ugly [workaround](https://github.com/ThoughtWorksInc/Binding.
 
 1. Painless conversion of any types of children to `BindingSeq[Node]` (or to any other more appropriate type)
 1. I think, user defined tags is powerful and elegant concept and it should get an official support :wink:
-1. ...
+1. ... etc.
 
 # List of references
 1. https://github.com/ThoughtWorksInc/Binding.scala/pull/110
